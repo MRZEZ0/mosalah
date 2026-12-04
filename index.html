@@ -324,3 +324,450 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 20px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      border-top: 4px solid var(--primary);
+    }
+
+    .stat-name {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .stat-num {
+      font-size: 34px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+
+    .stat-unit {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .stat-absent {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Tables */
+    .tablewrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      background: #fff;
+    }
+
+    thead { background: #f8fafc; }
+
+    th {
+      text-align: right;
+      padding: 13px 16px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--muted);
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    td {
+      text-align: right;
+      padding: 13px 16px;
+      font-size: 14px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: #f8fafc; }
+
+    /* Pills / Badges */
+    .pill {
+      display: inline-block;
+      padding: 3px 12px;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .green { background: var(--success-bg); color: var(--success-text); }
+    .red { background: var(--danger-bg); color: var(--danger-text); }
+    .credit-badge {
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 3px 10px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    /* Schedule Info Box */
+    .schedule-box {
+      background: #f8fafc;
+      border-right: 4px solid var(--primary);
+      padding: 14px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .hidden { display: none !important; }
+    .muted { color: var(--muted); font-size: 14px; }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      padding: 20px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-badge">loqta.pro</span>
+        <span>إدارة حضور الفنيين</span>
+      </div>
+      <div id="who" class="user-chip"></div>
+    </div>
+  </header>
+
+  <main>
+    <!-- شاشة تسجيل الدخول -->
+    <section id="login" class="login-wrapper">
+      <div class="card login-card">
+        <div class="login-icon">🔐</div>
+        <h1>تسجيل الدخول</h1>
+        <p class="muted">أدخل بيانات حسابك للمتابعة</p>
+        <div id="err" class="error hidden"></div>
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="email">البريد الإلكتروني</label>
+            <input id="email" type="email" placeholder="name@loqta.pro" required>
+          </div>
+          <div class="form-group">
+            <label for="pass">كلمة المرور</label>
+            <input id="pass" type="password" placeholder="••••••••" required>
+          </div>
+          <button class="primary" type="submit">دخول للنظام</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- التطبيق الرئيسي -->
+    <section id="app" class="hidden">
+      <div class="welcome-bar">
+        <div>
+          <h1 id="welcome"></h1>
+          <div id="date" class="date-badge"></div>
+        </div>
+        <button id="logout" class="secondary">تسجيل خروج</button>
+      </div>
+
+      <!-- واجهة الفني -->
+      <div id="tech" class="hidden">
+        <div class="card">
+          <div class="card-header">
+            <h2>📝 تسجيل حضور اليوم</h2>
+          </div>
+          <div id="off" class="notice hidden"></div>
+          <div id="statusText" class="status-banner"></div>
+          
+          <form id="attendance">
+            <div class="form-group">
+              <label>اختر حالة اليوم</label>
+              <select id="status" class="hidden">
+                <option value="worked">اشتغلت النهارده</option>
+                <option value="absent">منزلتش النهارده</option>
+              </select>
+              <div class="status-options">
+                <div id="btnWorked" class="status-btn active-worked" onclick="setStatus('worked')">
+                  <span>✅</span>
+                  <span>اشتغلت النهارده</span>
+                </div>
+                <div id="btnAbsent" class="status-btn" onclick="setStatus('absent')">
+                  <span>❌</span>
+                  <span>منزلتش النهارده</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="note">ملاحظة (اختياري)</label>
+              <textarea id="note" rows="2" placeholder="اكتب أي تفاصيل إضافية عن شغل النهارده..."></textarea>
+            </div>
+            
+            <button class="primary" id="save" type="submit">حفظ تسجيل اليوم</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>📋 آخر تسجيلاتي</h2>
+          </div>
+          <div class="tablewrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>التاريخ</th>
+                  <th>الحالة</th>
+                  <th>الحساب</th>
+                </tr>
+              </thead>
+              <tbody id="mine"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- واجهة المدير -->
+      <div id="admin" class="hidden">
+        <div id="summary" class="grid"></div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>📊 سجل حضور الفنيين</h2>
+          </div>
+          <div class="tablewrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>الفني</th>
+                  <th>التاريخ</th>
+                  <th>الحالة</th>
+                  <th>الحساب</th>
+                  <th>ملاحظة</th>
+                </tr>
+              </thead>
+              <tbody id="all"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>📅 نظام وجدول الإجازات</h2>
+          </div>
+          <div class="schedule-box">
+            <strong>استثناءً:</strong> السبت 5 ديسمبر 2026 يوم عمل للجميع. بعد ذلك يستمر تبادل الإجازات أسبوعيًا: <strong>محمد الجمعة ويوسف السبت</strong>، والأسبوع التالي بالعكس.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>loqta.pro &copy; نظام إدارة ومتابعة الفنيين</footer>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script>
+    /* إعدادات Firebase كما هي تماماً */
+    const firebaseConfig = {
+      apiKey: "AIzaSyD8yJdY2DDP5AxRI4D0eC-4F04lLQvjP7U",
+      authDomain: "loqr-386dc.firebaseapp.com",
+      databaseURL: "https://loqr-386dc-default-rtdb.firebaseio.com",
+      projectId: "loqr-386dc",
+      storageBucket: "loqr-386dc.firebasestorage.app",
+      messagingSenderId: "419748227836",
+      appId: "1:419748227836:web:09e49f6f62d45897bac579",
+      measurementId: "G-7M14CZ0W32"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth(), db = firebase.firestore(), $ = x => document.getElementById(x);
+    let user = null, profile = null;
+    const today = () => new Date().toLocaleDateString('en-CA');
+
+    function setStatus(val) {
+      $('status').value = val;
+      $('btnWorked').className = 'status-btn' + (val === 'worked' ? ' active-worked' : '');
+      $('btnAbsent').className = 'status-btn' + (val === 'absent' ? ' active-absent' : '');
+    }
+
+    function esc(s = '') {
+      return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function weekStart(s) {
+      let d = new Date(s + 'T12:00:00');
+      d.setDate(d.getDate() - (d.getDay() + 1) % 7);
+      return d;
+    }
+
+    function offDay(username, s) {
+      if (s === '2026-12-05') return false;
+      let anchor = new Date('2026-12-05T12:00:00'),
+          w = weekStart(s),
+          n = Math.floor((w - anchor) / 604800000),
+          even = ((n % 2) + 2) % 2 === 0,
+          day = new Date(s + 'T12:00:00').getDay();
+      return username === 'mohamed' ? (even ? day === 5 : day === 6) : username === 'youssef' ? (even ? day === 6 : day === 5) : false;
+    }
+
+    function credit(username, r) {
+      return r.status === 'worked' ? (offDay(username, r.date) ? 2 : 1) : 0;
+    }
+
+    $('loginForm').onsubmit = async e => {
+      e.preventDefault();
+      $('err').classList.add('hidden');
+      try {
+        await auth.signInWithEmailAndPassword($('email').value.trim(), $('pass').value);
+      } catch (x) {
+        $('err').textContent = 'بيانات الدخول غير صحيحة أو الحساب غير مجهز.';
+        $('err').classList.remove('hidden');
+      }
+    };
+
+    $('logout').onclick = () => auth.signOut();
+
+    auth.onAuthStateChanged(async u => {
+      user = u;
+      if (!u) {
+        $('login').classList.remove('hidden');
+        $('app').classList.add('hidden');
+        $('who').textContent = '';
+        return;
+      }
+      try {
+        let s = await db.collection('users').doc(u.uid).get();
+        if (!s.exists) throw Error('الحساب غير مضاف من المدير في قاعدة البيانات');
+        profile = s.data();
+        $('login').classList.add('hidden');
+        $('app').classList.remove('hidden');
+        $('who').textContent = '👤 ' + profile.name;
+        $('welcome').textContent = 'أهلاً بك، ' + profile.name;
+        $('date').textContent = '📅 تاريخ اليوم: ' + today();
+
+        if (profile.role === 'admin') {
+          $('admin').classList.remove('hidden');
+          $('tech').classList.add('hidden');
+          await loadAdmin();
+        } else if (profile.role === 'technician') {
+          $('tech').classList.remove('hidden');
+          $('admin').classList.add('hidden');
+          await loadTech();
+        } else {
+          throw Error('نوع الحساب غير صحيح');
+        }
+      } catch (e) {
+        await auth.signOut();
+        $('err').textContent = e.message;
+        $('err').classList.remove('hidden');
+      }
+    });
+
+    async function loadTech() {
+      let d = today(), isOff = offDay(profile.username, d);
+      $('off').classList.toggle('hidden', !isOff);
+      $('off').textContent = '🌟 النهارده يوم إجازتك الأسبوعية، لو اشتغلت هيتحسب لك يومين.';
+
+      let ref = db.collection('attendance').doc(user.uid + '_' + d), s = await ref.get();
+      $('attendance').classList.toggle('hidden', s.exists);
+      $('statusText').className = 'status-banner' + (s.exists ? ' done' : '');
+      $('statusText').textContent = s.exists ? '✅ تم تسجيل حضور اليوم بنجاح.' : '⏳ لسه مسجلتش حضور النهارده، اختر حالتك بالأسفل:';
+
+      let q = await db.collection('attendance').where('uid', '==', user.uid).orderBy('date', 'desc').limit(30).get();
+      $('mine').innerHTML = q.docs.map(x => {
+        let r = x.data();
+        let pill = r.status === 'worked'
+          ? '<span class="pill green">اشتغلت</span>'
+          : '<span class="pill red">منزلتش</span>';
+        return `<tr>
+          <td><strong>${esc(r.date)}</strong></td>
+          <td>${pill}</td>
+          <td><span class="credit-badge">${credit(profile.username, r)} يوم</span></td>
+        </tr>`;
+      }).join('') || '<tr><td colspan="3" style="text-align:center;color:var(--muted)">لا توجد تسجيلات سابقة</td></tr>';
+    }
+
+    $('attendance').onsubmit = async e => {
+      e.preventDefault();
+      $('save').disabled = true;
+      try {
+        let d = today();
+        await db.collection('attendance').doc(user.uid + '_' + d).set({
+          uid: user.uid,
+          username: profile.username,
+          name: profile.name,
+          date: d,
+          status: $('status').value,
+          note: $('note').value.trim(),
+          createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+        await loadTech();
+      } catch (e) {
+        alert('لم يتم الحفظ. ربما تم تسجيل اليوم أو راجع قواعد Firestore.');
+      } finally {
+        $('save').disabled = false;
+      }
+    };
+
+    async function loadAdmin() {
+      let us = await db.collection('users').where('role', '==', 'technician').get(),
+          rs = await db.collection('attendance').orderBy('date', 'desc').limit(500).get(),
+          tot = {};
+      us.forEach(x => tot[x.id] = { ...x.data(), days: 0, absent: 0 });
+      let rows = [];
+      rs.forEach(x => {
+        let r = x.data(), t = tot[r.uid];
+        if (!t) return;
+        let c = credit(t.username, r);
+        if (r.status === 'worked') t.days += c;
+        else t.absent++;
+        rows.push({ ...r, c });
+      });
+
+      $('summary').innerHTML = Object.values(tot).map(t => `
+        <div class="stat-card">
+          <div class="stat-name">👷‍♂️ ${esc(t.name)}</div>
+          <div class="stat-row">
+            <span class="stat-unit">رصيد أيام العمل</span>
+            <span class="stat-num">${t.days} <small style="font-size:14px;font-weight:600;color:var(--muted)">يوم</small></span>
+          </div>
+          <div class="stat-absent">
+            <span>إجمالي أيام الغياب</span>
+            <strong style="color:var(--danger-text)">${t.absent} يوم</strong>
+          </div>
+        </div>
+      `).join('');
+
+      $('all').innerHTML = rows.map(r => {
+        let pill = r.status === 'worked'
+          ? '<span class="pill green">اشتغل</span>'
+          : '<span class="pill red">منزلش</span>';
+        return `<tr>
+          <td><strong>${esc(r.name)}</strong></td>
+          <td>${esc(r.date)}</td>
+          <td>${pill}</td>
+          <td><span class="credit-badge">${r.c} يوم</span></td>
+          <td class="muted">${esc(r.note || '—')}</td>
+        </tr>`;
+      }).join('') || '<tr><td colspan="5" style="text-align:center;color:var(--muted)">لا توجد سجلات حضور حتى الآن</td></tr>';
+    }
+  </script>
+</body>
+</html>
