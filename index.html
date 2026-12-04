@@ -7,8 +7,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="حضور الفنيين">
-  <link rel="icon" type="image/png" href="logo.png">
-  <link rel="apple-touch-icon" href="logo.png">
+  <link rel="icon" type="image/jpeg" href="logo.jpg">
+  <link rel="apple-touch-icon" href="logo.jpg">
   <title>نظام إدارة حضور الفنيين</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,7 +37,7 @@
       --radius: 20px;
       --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
       --shadow-md: 0 12px 30px -6px rgba(15, 23, 42, 0.08);
-      --shadow-lg: 0 20px 45px -10px rgba(15, 23, 23, 0.16);
+      --shadow-lg: 0 20px 45px -10px rgba(15, 23, 42, 0.16);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -240,7 +240,7 @@
       border: 1.5px solid var(--border);
       border-radius: 13px;
       font: inherit;
-      font-size: 16px; /* Prevents iOS auto-zoom */
+      font-size: 16px;
       background: #f8fafc;
       transition: all 0.2s ease;
     }
@@ -677,7 +677,7 @@
   <header>
     <div class="header-inner">
       <div class="brand">
-        <img src="logo.png" alt="Logo" class="brand-logo" onerror="this.style.display='none'">
+        <img src="logo.jpg" alt="Logo" class="brand-logo" onerror="this.style.display='none'">
         <span>نظام إدارة حضور الفنيين</span>
       </div>
       <div id="who" class="user-chip"></div>
@@ -689,7 +689,7 @@
     <section id="login" class="login-wrapper">
       <div class="card login-card">
         <div class="login-logo-wrap">
-          <img src="logo.png" alt="Logo" onerror="this.style.display='none'">
+          <img src="logo.jpg" alt="Logo" onerror="this.style.display='none'">
         </div>
         <h1>تسجيل الدخول</h1>
         <p class="muted">أدخل بيانات حسابك للمتابعة</p>
@@ -820,14 +820,12 @@
   <!-- نافذة تثبيت التطبيق الإجبارية على الموبايل -->
   <div id="pwaOverlay" class="pwa-overlay hidden">
     <div class="pwa-modal">
-      <img src="logo.png" alt="App Icon" class="pwa-app-icon" onerror="this.style.display='none'">
+      <img src="logo.jpg" alt="App Icon" class="pwa-app-icon" onerror="this.style.display='none'">
       <div class="pwa-title">📲 ثبّت التطبيق على موبايلك</div>
       <div class="pwa-desc">للوصول السريع وتسجيل الحضور بضغطة واحدة من الشاشة الرئيسية بدون فتح المتصفح في كل مرة.</div>
       
-      <!-- زر التثبيت للأندرويد -->
       <button id="pwaInstallBtn" class="primary hidden" type="button">⬇️ تثبيت التطبيق الآن</button>
       
-      <!-- تعليمات التثبيت للآيفون أو المتصفحات الأخرى -->
       <div id="pwaManualSteps" class="ios-steps hidden"></div>
       
       <button id="pwaContinueBtn" class="pwa-skip" type="button">المتابعة داخل المتصفح مؤقتاً</button>
@@ -842,7 +840,6 @@
   <script>
     /* ================= PWA & Mobile Install Setup ================= */
     (function setupPWA() {
-      // إنشاء Manifest ديناميكي لدعم التثبيت كتطبيق
       const manifestData = {
         name: "نظام إدارة حضور الفنيين",
         short_name: "حضور الفنيين",
@@ -852,8 +849,8 @@
         theme_color: "#090d16",
         orientation: "portrait",
         icons: [
-          { src: new URL("logo.png", location.href).href, sizes: "192x192", type: "image/png" },
-          { src: new URL("logo.png", location.href).href, sizes: "512x512", type: "image/png" }
+          { src: new URL("logo.jpg", location.href).href, sizes: "192x192", type: "image/jpeg" },
+          { src: new URL("logo.jpg", location.href).href, sizes: "512x512", type: "image/jpeg" }
         ]
       };
       const manifestBlob = new Blob([JSON.stringify(manifestData)], { type: 'application/json' });
@@ -862,7 +859,6 @@
       manifestLink.href = URL.createObjectURL(manifestBlob);
       document.head.appendChild(manifestLink);
 
-      // تسجيل Service Worker خفيف لتفعيل شروط التثبيت في Chrome
       if ('serviceWorker' in navigator) {
         const swCode = `
           self.addEventListener('install', e => self.skipWaiting());
@@ -907,7 +903,6 @@
         overlay.classList.add('hidden');
       });
 
-      // إظهار نافذة التثبيت إجبارياً على الموبايل إذا لم يكن مثبتاً بالفعل
       if (isMobile && !isStandalone) {
         setTimeout(() => {
           if (!deferredPrompt) {
