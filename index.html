@@ -12,7 +12,7 @@
   <title>نظام إدارة حضور الفنيين</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
       --primary: #2563eb;
@@ -37,7 +37,7 @@
       --radius: 20px;
       --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
       --shadow-md: 0 12px 30px -6px rgba(15, 23, 42, 0.08);
-      --shadow-lg: 0 20px 45px -10px rgba(15, 23, 42, 0.16);
+      --shadow-lg: 0 20px 45px -10px rgba(15, 23, 23, 0.16);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -46,7 +46,7 @@
       background: radial-gradient(circle at top right, #dbeafe 0%, #eef2f6 42%, #f8fafc 100%);
       color: var(--text);
       font-family: 'Cairo', Tahoma, Arial, sans-serif;
-      line-height: 1.6;
+      line-height: 1.65;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -89,7 +89,7 @@
       align-items: center;
       gap: 11px;
       font-size: 18px;
-      font-weight: 900;
+      font-weight: 800;
       letter-spacing: -0.2px;
     }
 
@@ -169,7 +169,7 @@
       animation: fadeUp 0.4s ease-out;
     }
     .login-card {
-      padding: 32px 24px 26px;
+      padding: 32px 24px 24px;
       text-align: center;
       box-shadow: var(--shadow-lg);
       position: relative;
@@ -200,27 +200,23 @@
     }
     .login-card form { text-align: right; margin-top: 22px; }
 
+    /* Thin & Elegant Developer Credit */
     .dev-credit {
       margin-top: 22px;
-      padding-top: 16px;
-      border-top: 1px dashed #e2e8f0;
+      padding-top: 14px;
+      border-top: 1px solid #f1f5f9;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--navy);
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 400;
+      color: #64748b;
+      letter-spacing: 0.1px;
     }
-    .dev-badge {
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-      color: #38bdf8;
-      padding: 4px 12px;
-      border-radius: 50px;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.2px;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+    .dev-name {
+      font-weight: 400;
+      color: #475569;
     }
 
     /* Forms */
@@ -373,18 +369,53 @@
     }
 
     /* Notices & Alerts */
+    .tech-alerts {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
     .notice {
       padding: 13px 16px;
       border-radius: 14px;
       background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
       color: var(--warning-text);
       border: 1px solid #fcd34d;
-      font-weight: 800;
+      font-weight: 700;
       font-size: 13px;
-      margin-bottom: 16px;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 10px;
+      line-height: 1.7;
+    }
+
+    .rule-alert {
+      padding: 13px 16px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+      font-weight: 700;
+      font-size: 13px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      line-height: 1.7;
+    }
+
+    .info-alert {
+      padding: 13px 16px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+      color: #1e3a8a;
+      border: 1px solid #bfdbfe;
+      font-weight: 600;
+      font-size: 13px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      line-height: 1.7;
     }
 
     .error {
@@ -574,7 +605,7 @@
       border-radius: 12px;
       font-size: 13px;
       color: var(--text);
-      line-height: 1.8;
+      line-height: 1.85;
     }
 
     /* Mandatory Mobile PWA Install Modal */
@@ -649,10 +680,10 @@
 
     footer {
       text-align: center;
-      color: var(--muted);
+      color: #64748b;
       padding: 18px 14px 24px;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 400;
     }
 
     /* Mobile Responsive Fine-Tuning */
@@ -666,7 +697,7 @@
       h1 { font-size: 19px; }
       h2 { font-size: 16px; }
       .login-wrapper { margin: 12px auto; }
-      .login-card { padding: 26px 18px 22px; }
+      .login-card { padding: 26px 18px 20px; }
       .grid { grid-template-columns: 1fr; gap: 12px; }
       .stat-num { font-size: 28px; }
     }
@@ -707,8 +738,7 @@
         </form>
 
         <div class="dev-credit">
-          <span>⚙️</span>
-          <span class="dev-badge">تطوير المهندس عمرو جمال</span>
+          <span class="dev-name">تطوير المهندس عمرو جمال</span>
         </div>
       </div>
     </section>
@@ -729,7 +759,19 @@
           <div class="card-header">
             <h2>📝 تسجيل حضور اليوم</h2>
           </div>
-          <div id="off" class="notice hidden"></div>
+
+          <div class="tech-alerts">
+            <div id="off" class="notice hidden"></div>
+            <div class="info-alert">
+              <span>📅</span>
+              <span><strong>تنويه الإجازات:</strong> استثناءً: السبت 5 ديسمبر 2026 يوم عمل للجميع. بعد ذلك يستمر تبادل الإجازات أسبوعيًا: محمد الجمعة ويوسف السبت، والأسبوع التالي بالعكس.</span>
+            </div>
+            <div class="rule-alert">
+              <span>⚠️</span>
+              <span><strong>تنبيه هام:</strong> النظام سيُفرض ويُطبّق من يوم 5 ديسمبر، واللي مش هيسجّل تحت أي ظرف يومه لم يُحسب.</span>
+            </div>
+          </div>
+
           <div id="statusText" class="status-banner"></div>
           
           <form id="attendance">
@@ -807,10 +849,11 @@
 
         <div class="card">
           <div class="card-header">
-            <h2>📅 نظام وجدول الإجازات</h2>
+            <h2>📅 نظام وجدول الإجازات وضوابط التطبيق</h2>
           </div>
           <div class="schedule-box">
-            <strong>استثناءً:</strong> السبت 5 ديسمبر 2026 يوم عمل للجميع. بعد ذلك يستمر تبادل الإجازات أسبوعيًا: <strong>محمد الجمعة ويوسف السبت</strong>، والأسبوع التالي بالعكس.
+            <div><strong>استثناءً:</strong> السبت 5 ديسمبر 2026 يوم عمل للجميع. بعد ذلك يستمر تبادل الإجازات أسبوعيًا: <strong>محمد الجمعة ويوسف السبت</strong>، والأسبوع التالي بالعكس.</div>
+            <div style="margin-top:8px"><strong>ضوابط التطبيق:</strong> النظام سيُفرض ويُطبّق من يوم 5 ديسمبر، واللي مش هيسجّل تحت أي ظرف يومه لم يُحسب.</div>
           </div>
         </div>
       </div>
@@ -832,7 +875,7 @@
     </div>
   </div>
 
-  <footer>نظام إدارة ومتابعة الفنيين &copy; تطوير المهندس عمرو جمال</footer>
+  <footer>تطوير المهندس عمرو جمال</footer>
 
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
