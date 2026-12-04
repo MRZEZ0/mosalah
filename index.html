@@ -3,155 +3,202 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>loqta.pro | حضور الفنيين</title>
+  <title>loqta.pro | نظام حضور الفنيين</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #1e56d9;
-      --primary-hover: #1743ad;
-      --primary-light: #eef4ff;
-      --navy: #0f172a;
-      --bg: #f1f5f9;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-glow: rgba(37, 99, 235, 0.28);
+      --accent: #06b6d4;
+      --navy: #090d16;
+      --navy-2: #111827;
+      --bg: #eef2f6;
       --card: #ffffff;
-      --text: #1e293b;
+      --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
       --success-bg: #dcfce7;
       --success-text: #15803d;
+      --success-border: #86efac;
       --danger-bg: #fee2e2;
-      --danger-text: #b91c1c;
+      --danger-text: #dc2626;
+      --danger-border: #fca5a5;
       --warning-bg: #fef3c7;
       --warning-text: #b45309;
-      --radius: 16px;
-      --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06);
+      --radius: 20px;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 12px 30px -6px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 20px 40px -10px rgba(15, 23, 42, 0.14);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      background: var(--bg);
+      background: radial-gradient(circle at top right, #e0e7ff 0%, #eef2f6 45%, #f8fafc 100%);
       color: var(--text);
       font-family: 'Cairo', Tahoma, Arial, sans-serif;
-      line-height: 1.6;
+      line-height: 1.65;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
     }
 
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Header */
     header {
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 60%, #1e293b 100%);
       color: #fff;
-      padding: 16px 20px;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      padding: 16px 22px;
+      box-shadow: 0 4px 24px rgba(9, 13, 22, 0.25);
       position: sticky;
       top: 0;
       z-index: 100;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .header-inner {
-      max-width: 1050px;
+      max-width: 1120px;
       margin: auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-size: 19px;
-      font-weight: 800;
+      gap: 12px;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: -0.3px;
     }
 
     .brand-badge {
-      background: var(--primary);
-      padding: 2px 10px;
-      border-radius: 8px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      padding: 4px 12px;
+      border-radius: 10px;
       font-size: 14px;
+      font-weight: 800;
       letter-spacing: 0.5px;
+      box-shadow: 0 4px 14px rgba(6, 182, 212, 0.35);
     }
 
     .user-chip {
-      background: rgba(255, 255, 255, 0.12);
-      padding: 5px 14px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 6px 16px;
       border-radius: 50px;
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 700;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
     }
     .user-chip:empty { display: none; }
 
+    /* Main */
     main {
-      max-width: 1050px;
+      max-width: 1120px;
       width: 100%;
       margin: auto;
-      padding: 28px 16px;
+      padding: 32px 18px;
       flex: 1;
     }
 
+    /* Cards */
     .card {
       background: var(--card);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(226, 232, 240, 0.9);
       border-radius: var(--radius);
-      padding: 24px;
-      margin-bottom: 20px;
-      box-shadow: var(--shadow);
+      padding: 26px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-md);
+      animation: fadeUp 0.35s ease-out;
     }
 
     .card-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 18px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1.5px solid #f1f5f9;
     }
 
-    h1 { font-size: 24px; font-weight: 800; color: var(--navy); }
-    h2 { font-size: 18px; font-weight: 700; color: var(--navy); display: flex; align-items: center; gap: 8px; }
+    h1 { font-size: 25px; font-weight: 900; color: var(--navy); }
+    h2 { font-size: 19px; font-weight: 800; color: var(--navy); display: flex; align-items: center; gap: 10px; }
 
+    .count-tag {
+      background: #f1f5f9;
+      color: var(--muted);
+      padding: 3px 12px;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* Login */
     .login-wrapper {
-      max-width: 420px;
-      margin: 40px auto;
+      max-width: 440px;
+      margin: 45px auto;
+      animation: fadeUp 0.4s ease-out;
     }
     .login-card {
-      padding: 32px 28px;
+      padding: 38px 32px;
       text-align: center;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+    .login-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
     }
     .login-icon {
-      width: 56px;
-      height: 56px;
-      background: var(--primary-light);
+      width: 68px;
+      height: 68px;
+      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
       color: var(--primary);
-      border-radius: 16px;
+      border-radius: 20px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 26px;
-      margin-bottom: 12px;
+      font-size: 32px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.15);
     }
-    .login-card form { text-align: right; margin-top: 20px; }
+    .login-card form { text-align: right; margin-top: 24px; }
 
-    .form-group { margin-bottom: 16px; }
+    /* Forms */
+    .form-group { margin-bottom: 18px; }
     label {
       display: block;
       font-weight: 700;
       font-size: 14px;
-      margin-bottom: 6px;
+      margin-bottom: 7px;
       color: var(--text);
     }
 
     input, select, textarea {
       display: block;
       width: 100%;
-      padding: 12px 14px;
+      padding: 13px 16px;
       border: 1.5px solid var(--border);
-      border-radius: 11px;
+      border-radius: 12px;
       font: inherit;
       font-size: 15px;
       background: #f8fafc;
@@ -162,47 +209,52 @@
       outline: none;
       border-color: var(--primary);
       background: #fff;
-      box-shadow: 0 0 0 4px rgba(30, 86, 217, 0.1);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
     }
 
+    /* Status Selector */
     .status-options {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 6px;
+      gap: 14px;
+      margin-top: 8px;
     }
     .status-btn {
       border: 2px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 10px;
+      border-radius: 14px;
+      padding: 16px 12px;
       text-align: center;
       cursor: pointer;
-      font-weight: 700;
+      font-weight: 800;
       font-size: 15px;
       background: #fff;
-      transition: all 0.2s;
+      transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
+      gap: 6px;
     }
+    .status-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
     .status-btn.active-worked {
       border-color: #16a34a;
-      background: var(--success-bg);
+      background: linear-gradient(180deg, #f0fdf4 0%, #dcfce7 100%);
       color: var(--success-text);
+      box-shadow: 0 6px 16px rgba(22, 163, 74, 0.15);
     }
     .status-btn.active-absent {
       border-color: #dc2626;
-      background: var(--danger-bg);
+      background: linear-gradient(180deg, #fef2f2 0%, #fee2e2 100%);
       color: var(--danger-text);
+      box-shadow: 0 6px 16px rgba(220, 38, 38, 0.15);
     }
 
+    /* Buttons */
     button {
       border: 0;
-      border-radius: 11px;
-      padding: 12px 20px;
+      border-radius: 12px;
+      padding: 13px 22px;
       font: inherit;
-      font-weight: 700;
+      font-weight: 800;
       font-size: 15px;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -213,130 +265,195 @@
     }
 
     .primary {
-      background: var(--primary);
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
       color: white;
       width: 100%;
-      box-shadow: 0 4px 12px rgba(30, 86, 217, 0.25);
+      box-shadow: 0 8px 20px var(--primary-glow);
     }
     .primary:hover:not(:disabled) {
-      background: var(--primary-hover);
-      transform: translateY(-1px);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(37, 99, 235, 0.35);
     }
     .primary:disabled { opacity: 0.6; cursor: not-allowed; }
 
     .secondary {
       background: #fff;
       color: var(--danger-text);
-      border: 1.5px solid #fecaca;
-      padding: 8px 16px;
+      border: 1.5px solid var(--danger-border);
+      padding: 9px 18px;
       font-size: 14px;
     }
-    .secondary:hover { background: var(--danger-bg); }
+    .secondary:hover {
+      background: var(--danger-bg);
+      transform: translateY(-1px);
+    }
 
+    .btn-delete {
+      background: #fff1f2;
+      color: #e11d48;
+      border: 1px solid #fecdd3;
+      padding: 5px 12px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      gap: 5px;
+    }
+    .btn-delete:hover:not(:disabled) {
+      background: #e11d48;
+      color: #fff;
+      border-color: #e11d48;
+      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.25);
+    }
+    .btn-delete:disabled { opacity: 0.5; cursor: wait; }
+
+    /* Welcome Hero Bar */
     .welcome-bar {
-      background: var(--card);
+      background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px 24px;
-      margin-bottom: 22px;
+      padding: 22px 26px;
+      margin-bottom: 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
       flex-wrap: wrap;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-md);
+      animation: fadeUp 0.3s ease-out;
     }
 
     .date-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: var(--primary-light);
+      background: #eff6ff;
       color: var(--primary);
-      padding: 4px 12px;
-      border-radius: 8px;
+      border: 1px solid #bfdbfe;
+      padding: 4px 14px;
+      border-radius: 50px;
       font-size: 13px;
-      font-weight: 700;
-      margin-top: 4px;
+      font-weight: 800;
+      margin-top: 6px;
     }
 
+    /* Notices & Alerts */
     .notice {
-      padding: 14px 16px;
-      border-radius: 12px;
-      background: var(--warning-bg);
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
       color: var(--warning-text);
-      border: 1px solid #fde68a;
-      font-weight: 700;
+      border: 1px solid #fcd34d;
+      font-weight: 800;
       font-size: 14px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
       display: flex;
       align-items: center;
       gap: 10px;
     }
 
     .error {
-      padding: 12px 16px;
-      border-radius: 11px;
+      padding: 13px 16px;
+      border-radius: 12px;
       background: var(--danger-bg);
       color: var(--danger-text);
-      border: 1px solid #fecaca;
+      border: 1px solid var(--danger-border);
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 700;
       margin-bottom: 16px;
       text-align: right;
     }
 
     .status-banner {
-      padding: 12px 16px;
-      border-radius: 11px;
+      padding: 14px 18px;
+      border-radius: 12px;
       background: #f8fafc;
-      border: 1px dashed #cbd5e1;
+      border: 1.5px dashed #cbd5e1;
       color: var(--muted);
-      font-weight: 600;
+      font-weight: 700;
       font-size: 14px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
     .status-banner.done {
-      background: var(--success-bg);
-      border-color: #86efac;
+      background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+      border: 1.5px solid var(--success-border);
       color: var(--success-text);
     }
 
+    /* Admin KPI Cards */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
-      margin-bottom: 22px;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
     }
 
     .stat-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
       position: relative;
       overflow: hidden;
-      border-top: 4px solid var(--primary);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      animation: fadeUp 0.35s ease-out;
+    }
+    .stat-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg);
+    }
+    .stat-card::before {
+      content: "";
+      position: absolute;
+      top: 0; right: 0; left: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+    }
+
+    .stat-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
     }
 
     .stat-name {
-      font-size: 18px;
-      font-weight: 800;
+      font-size: 19px;
+      font-weight: 900;
       color: var(--navy);
-      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stat-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: #eff6ff;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
     }
 
     .stat-row {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
+      background: #f8fafc;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid #f1f5f9;
     }
 
     .stat-num {
-      font-size: 34px;
-      font-weight: 800;
-      color: var(--primary);
+      font-size: 36px;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
       line-height: 1.1;
     }
 
@@ -347,33 +464,38 @@
     }
 
     .stat-absent {
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-      font-size: 13px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #f1f5f9;
+      font-size: 14px;
+      font-weight: 700;
       color: var(--muted);
       display: flex;
       justify-content: space-between;
+      align-items: center;
     }
 
+    /* Tables */
     .tablewrap {
       overflow-x: auto;
-      border-radius: 12px;
+      border-radius: 14px;
       border: 1px solid var(--border);
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 540px;
+      min-width: 600px;
       background: #fff;
     }
 
-    thead { background: #f8fafc; }
+    thead {
+      background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+    }
 
     th {
       text-align: right;
-      padding: 13px 16px;
+      padding: 14px 16px;
       font-size: 13px;
       font-weight: 800;
       color: var(--muted);
@@ -382,39 +504,49 @@
 
     td {
       text-align: right;
-      padding: 13px 16px;
+      padding: 14px 16px;
       font-size: 14px;
       border-bottom: 1px solid #f1f5f9;
+      vertical-align: middle;
     }
 
     tbody tr:last-child td { border-bottom: none; }
+    tbody tr { transition: background 0.15s ease; }
     tbody tr:hover { background: #f8fafc; }
 
+    /* Pills */
     .pill {
-      display: inline-block;
-      padding: 3px 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 12px;
       border-radius: 50px;
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 800;
     }
     .green { background: var(--success-bg); color: var(--success-text); }
     .red { background: var(--danger-bg); color: var(--danger-text); }
+
     .credit-badge {
-      background: var(--primary-light);
+      background: #eff6ff;
       color: var(--primary);
-      padding: 3px 10px;
-      border-radius: 8px;
-      font-weight: 700;
+      border: 1px solid #dbeafe;
+      padding: 4px 11px;
+      border-radius: 9px;
+      font-weight: 800;
       font-size: 13px;
+      display: inline-block;
     }
 
+    /* Schedule Info */
     .schedule-box {
-      background: #f8fafc;
+      background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
       border-right: 4px solid var(--primary);
-      padding: 14px 18px;
-      border-radius: 10px;
+      padding: 16px 20px;
+      border-radius: 12px;
       font-size: 14px;
       color: var(--text);
+      line-height: 1.8;
     }
 
     .hidden { display: none !important; }
@@ -423,9 +555,9 @@
     footer {
       text-align: center;
       color: var(--muted);
-      padding: 20px;
+      padding: 24px;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
     }
   </style>
 </head>
@@ -442,9 +574,10 @@
   </header>
 
   <main>
+    <!-- شاشة تسجيل الدخول -->
     <section id="login" class="login-wrapper">
       <div class="card login-card">
-        <div class="login-icon">🔐</div>
+        <div class="login-icon">⚡</div>
         <h1>تسجيل الدخول</h1>
         <p class="muted">أدخل بيانات حسابك للمتابعة</p>
         <div id="err" class="error hidden"></div>
@@ -462,6 +595,7 @@
       </div>
     </section>
 
+    <!-- التطبيق الرئيسي -->
     <section id="app" class="hidden">
       <div class="welcome-bar">
         <div>
@@ -471,6 +605,7 @@
         <button id="logout" class="secondary">تسجيل خروج</button>
       </div>
 
+      <!-- واجهة الفني -->
       <div id="tech" class="hidden">
         <div class="card">
           <div class="card-header">
@@ -488,11 +623,11 @@
               </select>
               <div class="status-options">
                 <div id="btnWorked" class="status-btn active-worked" onclick="setStatus('worked')">
-                  <span>✅</span>
+                  <span style="font-size:22px">✅</span>
                   <span>اشتغلت النهارده</span>
                 </div>
                 <div id="btnAbsent" class="status-btn" onclick="setStatus('absent')">
-                  <span>❌</span>
+                  <span style="font-size:22px">❌</span>
                   <span>منزلتش النهارده</span>
                 </div>
               </div>
@@ -526,12 +661,14 @@
         </div>
       </div>
 
+      <!-- واجهة المدير -->
       <div id="admin" class="hidden">
         <div id="summary" class="grid"></div>
 
         <div class="card">
           <div class="card-header">
             <h2>📊 سجل حضور الفنيين</h2>
+            <span id="recordsCount" class="count-tag">0 سجل</span>
           </div>
           <div class="tablewrap">
             <table>
@@ -542,6 +679,7 @@
                   <th>الحالة</th>
                   <th>الحساب</th>
                   <th>ملاحظة</th>
+                  <th>إجراء</th>
                 </tr>
               </thead>
               <tbody id="all"></tbody>
@@ -640,8 +778,8 @@
         profile = s.data();
         $('login').classList.add('hidden');
         $('app').classList.remove('hidden');
-        $('who').textContent = '👤 ' + profile.name;
-        $('welcome').textContent = 'أهلاً بك، ' + profile.name;
+        $('who').textContent = '👤 ' + (profile.name || 'مستخدم');
+        $('welcome').textContent = 'أهلاً بك، ' + (profile.name || 'مستخدم');
         $('date').textContent = '📅 تاريخ اليوم: ' + today();
 
         if (profile.role === 'admin') {
@@ -663,7 +801,9 @@
     });
 
     async function loadTech() {
-      let d = today(), isOff = offDay(profile.username, d);
+      let d = today();
+      let uname = profile?.username || (profile?.email || user?.email || '').split('@')[0] || 'user';
+      let isOff = offDay(uname, d);
       $('off').classList.toggle('hidden', !isOff);
       $('off').textContent = '🌟 النهارده يوم إجازتك الأسبوعية، لو اشتغلت هيتحسب لك يومين.';
 
@@ -677,12 +817,12 @@
 
       $('mine').innerHTML = list.map(r => {
         let pill = r.status === 'worked'
-          ? '<span class="pill green">اشتغلت</span>'
-          : '<span class="pill red">منزلتش</span>';
+          ? '<span class="pill green">● اشتغلت</span>'
+          : '<span class="pill red">● منزلتش</span>';
         return `<tr>
           <td><strong>${esc(r.date)}</strong></td>
           <td>${pill}</td>
-          <td><span class="credit-badge">${credit(profile.username, r)} يوم</span></td>
+          <td><span class="credit-badge">${credit(uname, r)} يوم</span></td>
         </tr>`;
       }).join('') || '<tr><td colspan="3" style="text-align:center;color:var(--muted)">لا توجد تسجيلات سابقة</td></tr>';
     }
@@ -692,18 +832,21 @@
       $('save').disabled = true;
       try {
         let d = today();
+        let uname = profile?.username || (profile?.email || user?.email || '').split('@')[0] || 'user';
+        let unameDisplay = profile?.name || uname;
+
         await db.collection('attendance').doc(user.uid + '_' + d).set({
           uid: user.uid,
-          username: profile.username,
-          name: profile.name,
+          username: uname,
+          name: unameDisplay,
           date: d,
           status: $('status').value,
-          note: $('note').value.trim(),
+          note: ($('note').value || '').trim(),
           createdAt: firebase.firestore.FieldValue.serverTimestamp()
         });
       } catch (e) {
         console.error('Save error:', e);
-        alert('لم يتم الحفظ. ربما تم تسجيل اليوم أو راجع قواعد Firestore.');
+        alert('لم يتم الحفظ: ' + (e.message || 'راجع الاتصال أو الصلاحيات.'));
         $('save').disabled = false;
         return;
       }
@@ -718,6 +861,22 @@
       }
     };
 
+    /* دالة مسح اليوم للأدمن */
+    async function deleteRecord(docId, techName, dateStr, btn) {
+      if (!confirm(`هل أنت متأكد من مسح تسجيل (${techName}) ليوم (${dateStr})؟\nبعد المسح سيتمكن الفني من تسجيل اليوم مرة أخرى.`)) {
+        return;
+      }
+      if (btn) btn.disabled = true;
+      try {
+        await db.collection('attendance').doc(docId).delete();
+        await loadAdmin();
+      } catch (e) {
+        console.error('Delete error:', e);
+        alert('تعذر مسح السجل: ' + (e.message || 'تأكد من صلاحيات Firestore'));
+        if (btn) btn.disabled = false;
+      }
+    }
+
     async function loadAdmin() {
       let us = await db.collection('users').where('role', '==', 'technician').get(),
           rs = await db.collection('attendance').orderBy('date', 'desc').limit(500).get(),
@@ -727,38 +886,51 @@
       rs.forEach(x => {
         let r = x.data(), t = tot[r.uid];
         if (!t) return;
-        let c = credit(t.username, r);
+        let uname = t.username || r.username || '';
+        let c = credit(uname, r);
         if (r.status === 'worked') t.days += c;
         else t.absent++;
-        rows.push({ ...r, c });
+        rows.push({ id: x.id, ...r, c });
       });
+
+      $('recordsCount').textContent = rows.length + ' سجل';
 
       $('summary').innerHTML = Object.values(tot).map(t => `
         <div class="stat-card">
-          <div class="stat-name">👷‍♂️ ${esc(t.name)}</div>
+          <div class="stat-top">
+            <div class="stat-name">
+              <span class="stat-avatar">👷‍♂️</span>
+              <span>${esc(t.name)}</span>
+            </div>
+          </div>
           <div class="stat-row">
             <span class="stat-unit">رصيد أيام العمل</span>
-            <span class="stat-num">${t.days} <small style="font-size:14px;font-weight:600;color:var(--muted)">يوم</small></span>
+            <span class="stat-num">${t.days} <small style="font-size:15px;font-weight:700;-webkit-text-fill-color:var(--muted)">يوم</small></span>
           </div>
           <div class="stat-absent">
             <span>إجمالي أيام الغياب</span>
-            <strong style="color:var(--danger-text)">${t.absent} يوم</strong>
+            <span class="pill red">${t.absent} يوم</span>
           </div>
         </div>
       `).join('');
 
       $('all').innerHTML = rows.map(r => {
         let pill = r.status === 'worked'
-          ? '<span class="pill green">اشتغل</span>'
-          : '<span class="pill red">منزلش</span>';
+          ? '<span class="pill green">● اشتغل</span>'
+          : '<span class="pill red">● منزلش</span>';
         return `<tr>
           <td><strong>${esc(r.name)}</strong></td>
-          <td>${esc(r.date)}</td>
+          <td><strong>${esc(r.date)}</strong></td>
           <td>${pill}</td>
           <td><span class="credit-badge">${r.c} يوم</span></td>
           <td class="muted">${esc(r.note || '—')}</td>
+          <td>
+            <button type="button" class="btn-delete" onclick="deleteRecord('${esc(r.id)}', '${esc(r.name)}', '${esc(r.date)}', this)">
+              🗑️ مسح
+            </button>
+          </td>
         </tr>`;
-      }).join('') || '<tr><td colspan="5" style="text-align:center;color:var(--muted)">لا توجد سجلات حضور حتى الآن</td></tr>';
+      }).join('') || '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:24px">لا توجد سجلات حضور حتى الآن</td></tr>';
     }
   </script>
 </body>
