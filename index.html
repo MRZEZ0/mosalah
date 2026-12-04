@@ -40,7 +40,6 @@
       flex-direction: column;
     }
 
-    /* Header */
     header {
       background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
       color: #fff;
@@ -87,7 +86,6 @@
     }
     .user-chip:empty { display: none; }
 
-    /* Main Container */
     main {
       max-width: 1050px;
       width: 100%;
@@ -96,7 +94,6 @@
       flex: 1;
     }
 
-    /* Cards */
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -118,7 +115,6 @@
     h1 { font-size: 24px; font-weight: 800; color: var(--navy); }
     h2 { font-size: 18px; font-weight: 700; color: var(--navy); display: flex; align-items: center; gap: 8px; }
 
-    /* Login Card */
     .login-wrapper {
       max-width: 420px;
       margin: 40px auto;
@@ -141,7 +137,6 @@
     }
     .login-card form { text-align: right; margin-top: 20px; }
 
-    /* Forms & Inputs */
     .form-group { margin-bottom: 16px; }
     label {
       display: block;
@@ -170,7 +165,6 @@
       box-shadow: 0 0 0 4px rgba(30, 86, 217, 0.1);
     }
 
-    /* Radio Status Selector */
     .status-options {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -203,7 +197,6 @@
       color: var(--danger-text);
     }
 
-    /* Buttons */
     button {
       border: 0;
       border-radius: 11px;
@@ -240,7 +233,6 @@
     }
     .secondary:hover { background: var(--danger-bg); }
 
-    /* Top Welcome Bar */
     .welcome-bar {
       background: var(--card);
       border: 1px solid var(--border);
@@ -268,7 +260,6 @@
       margin-top: 4px;
     }
 
-    /* Alerts & Notices */
     .notice {
       padding: 14px 16px;
       border-radius: 12px;
@@ -311,7 +302,6 @@
       color: var(--success-text);
     }
 
-    /* Stats Grid */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -366,7 +356,6 @@
       justify-content: space-between;
     }
 
-    /* Tables */
     .tablewrap {
       overflow-x: auto;
       border-radius: 12px;
@@ -401,7 +390,6 @@
     tbody tr:last-child td { border-bottom: none; }
     tbody tr:hover { background: #f8fafc; }
 
-    /* Pills / Badges */
     .pill {
       display: inline-block;
       padding: 3px 12px;
@@ -420,7 +408,6 @@
       font-size: 13px;
     }
 
-    /* Schedule Info Box */
     .schedule-box {
       background: #f8fafc;
       border-right: 4px solid var(--primary);
@@ -455,7 +442,6 @@
   </header>
 
   <main>
-    <!-- شاشة تسجيل الدخول -->
     <section id="login" class="login-wrapper">
       <div class="card login-card">
         <div class="login-icon">🔐</div>
@@ -476,7 +462,6 @@
       </div>
     </section>
 
-    <!-- التطبيق الرئيسي -->
     <section id="app" class="hidden">
       <div class="welcome-bar">
         <div>
@@ -486,7 +471,6 @@
         <button id="logout" class="secondary">تسجيل خروج</button>
       </div>
 
-      <!-- واجهة الفني -->
       <div id="tech" class="hidden">
         <div class="card">
           <div class="card-header">
@@ -542,7 +526,6 @@
         </div>
       </div>
 
-      <!-- واجهة المدير -->
       <div id="admin" class="hidden">
         <div id="summary" class="grid"></div>
 
@@ -584,7 +567,6 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
   <script>
-    /* إعدادات Firebase كما هي تماماً */
     const firebaseConfig = {
       apiKey: "AIzaSyD8yJdY2DDP5AxRI4D0eC-4F04lLQvjP7U",
       authDomain: "loqr-386dc.firebaseapp.com",
@@ -690,9 +672,10 @@
       $('statusText').className = 'status-banner' + (s.exists ? ' done' : '');
       $('statusText').textContent = s.exists ? '✅ تم تسجيل حضور اليوم بنجاح.' : '⏳ لسه مسجلتش حضور النهارده، اختر حالتك بالأسفل:';
 
-      let q = await db.collection('attendance').where('uid', '==', user.uid).orderBy('date', 'desc').limit(30).get();
-      $('mine').innerHTML = q.docs.map(x => {
-        let r = x.data();
+      let q = await db.collection('attendance').where('uid', '==', user.uid).get();
+      let list = q.docs.map(x => x.data()).sort((a, b) => (b.date || '').localeCompare(a.date || '')).slice(0, 30);
+
+      $('mine').innerHTML = list.map(r => {
         let pill = r.status === 'worked'
           ? '<span class="pill green">اشتغلت</span>'
           : '<span class="pill red">منزلتش</span>';
@@ -718,9 +701,18 @@
           note: $('note').value.trim(),
           createdAt: firebase.firestore.FieldValue.serverTimestamp()
         });
+      } catch (e) {
+        console.error('Save error:', e);
+        alert('لم يتم الحفظ. ربما تم تسجيل اليوم أو راجع قواعد Firestore.');
+        $('save').disabled = false;
+        return;
+      }
+
+      try {
         await loadTech();
       } catch (e) {
-        alert('لم يتم الحفظ. ربما تم تسجيل اليوم أو راجع قواعد Firestore.');
+        console.error('Reload error:', e);
+        alert('تم حفظ التسجيل بنجاح، أعد تحميل الصفحة لتحديث القائمة.');
       } finally {
         $('save').disabled = false;
       }
