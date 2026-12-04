@@ -10,7 +10,16 @@
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script>
 /* استبدل القيم التالية بإعدادات تطبيق الويب من Firebase Console */
-const firebaseConfig={apiKey:"PASTE_API_KEY",authDomain:"PASTE_PROJECT_ID.firebaseapp.com",projectId:"PASTE_PROJECT_ID",storageBucket:"PASTE_PROJECT_ID.appspot.com",messagingSenderId:"PASTE_MESSAGING_SENDER_ID",appId:"PASTE_APP_ID"};
+const firebaseConfig={
+ apiKey:"AIzaSyD8yJdY2DDP5AxRI4D0eC-4F04lLQvjP7U",
+ authDomain:"loqr-386dc.firebaseapp.com",
+ databaseURL:"https://loqr-386dc-default-rtdb.firebaseio.com",
+ projectId:"loqr-386dc",
+ storageBucket:"loqr-386dc.firebasestorage.app",
+ messagingSenderId:"419748227836",
+ appId:"1:419748227836:web:09e49f6f62d45897bac579",
+ measurementId:"G-7M14CZ0W32"
+};
 firebase.initializeApp(firebaseConfig);const auth=firebase.auth(),db=firebase.firestore(),$=x=>document.getElementById(x);
 let user=null,profile=null;const today=()=>new Date().toLocaleDateString('en-CA');
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
